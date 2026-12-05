@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>Pulso de Fe</title>
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#020617;color:#eef2f8;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:32px;text-align:center}
+  img{width:96px;height:96px;border-radius:22px}
+  h1{margin:0;font-size:1.5rem;font-weight:700}
+  h1 b{color:#F59E0B}
+  p{margin:0;color:#8791a3;max-width:32ch;line-height:1.5}
+  button{margin-top:6px;background:#F59E0B;color:#0f172a;border:0;border-radius:12px;padding:14px 26px;font-size:1rem;font-weight:700}
+  .spin{width:28px;height:28px;border:3px solid #232B3B;border-top-color:#F59E0B;border-radius:50%;animation:s 1s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.png" alt="">
+  <h1>Pulso <b>de Fe</b></h1>
+  <div id="loading" class="spin" role="status" aria-label="Cargando"></div>
+  <section id="offline" hidden>
+    <p>Sin conexión. Conéctate a internet para abrir Pulso de Fe.</p>
+    <button id="retry" type="button">Reintentar</button>
+  </section>
+</main>
+<script>
+  var SITE = 'https://pulsodefe.org/';
+  function go(){
+    document.getElementById('offline').hidden = true;
+    document.getElementById('loading').hidden = false;
+    var done = false;
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var t = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 6000);
+    fetch(SITE + 'manifest.webmanifest', { cache: 'no-store', mode: 'no-cors', signal: ctrl && ctrl.signal })
+      .then(function(){ done = true; clearTimeout(t); location.replace(SITE); })
+      .catch(function(){
+        if(done) return;
+        clearTimeout(t);
+        document.getElementById('loading').hidden = true;
+        document.getElementById('offline').hidden = false;
+      });
+  }
+  document.getElementById('retry').addEventListener('click', go);
+  window.addEventListener('online', go);
+  go();
+</script>
+</body>
+</html>

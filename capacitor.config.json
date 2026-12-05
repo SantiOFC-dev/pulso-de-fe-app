@@ -1,0 +1,22 @@
+{
+  "appId": "org.pulsodefe.app",
+  "appName": "Pulso de Fe",
+  "webDir": "www",
+  "backgroundColor": "#020617",
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "https",
+    "allowNavigation": ["pulsodefe.org", "*.pulsodefe.org", "api.pulsodefe.org"]
+  },
+  "ios": {
+    "contentInset": "automatic"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#020617",
+      "showSpinner": false
+    },
+    "StatusBar": { "style": "DARK", "backgroundColor": "#0f172a" }
+  }
+}

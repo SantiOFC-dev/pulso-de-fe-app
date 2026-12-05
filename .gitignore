@@ -1,0 +1,12 @@
+node_modules/
+.github/workflows/
+.gradle/
+android/.gradle/
+android/app/build/
+android/build/
+ios/App/Pods/
+*.apk
+*.aab
+*.keystore
+*.jks
+.DS_Store

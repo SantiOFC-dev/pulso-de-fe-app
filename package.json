@@ -1,0 +1,29 @@
+{
+  "name": "pulso-de-fe-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pulso de Fe — app móvil (Capacitor) que envuelve https://pulsodefe.org",
+  "scripts": {
+    "setup": "npx cap add android && npm run assets && npm run sync",
+    "setup:ios": "npx cap add ios && npx cap sync ios",
+    "assets": "npx capacitor-assets generate --android",
+    "sync": "npx cap sync",
+    "open": "npx cap open android",
+    "open:ios": "npx cap open ios",
+    "apk": "cd android && ./gradlew assembleDebug",
+    "aab": "cd android && ./gradlew bundleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0",
+    "@capacitor/local-notifications": "^7.0.7",
+    "@capacitor/splash-screen": "^7.0.0",
+    "@capacitor/status-bar": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.0.0"
+  }
+}
